@@ -2,6 +2,9 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
+<p align="center"><img src="assets/how-to-use.png" alt="MuseDuo 操作步骤" width="520"></p>
+
+
 多账号 Muse 桌面工作台（Windows）：多个 Muse 账号同时登录、互不串号，
 一键切换，也可左右双屏同看两个账号。
 

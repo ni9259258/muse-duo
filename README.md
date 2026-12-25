@@ -2,6 +2,9 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
+<p align="center"><img src="assets/how-to-use.png" alt="How to use MuseDuo" width="520"></p>
+
+
 A multi-account Muse desktop workspace (Windows): sign in to multiple Muse
 accounts at once, fully isolated from each other, switch with one click, or
 view two accounts side by side in split view.
