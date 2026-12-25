@@ -22,9 +22,9 @@
 
 ### 方式一：安装版（推荐）
 
-1. 从本仓库 **Releases** 下载 `MuseDuo-Setup-1.0.0.exe`，
+1. 从本仓库 **Releases** 下载 `MuseDuo-Setup-1.0.1.exe`，
    并核对同页 `SHA256SUMS.txt` 里的校验值（PowerShell 里运行
-   `Get-FileHash .\MuseDuo-Setup-1.0.0.exe` 对比）。
+   `Get-FileHash .\MuseDuo-Setup-1.0.1.exe` 对比）。
 2. 双击安装包，按向导走：可自己选择安装位置（默认装到当前用户目录
    `%LOCALAPPDATA%\Programs\MuseDuo`，不需要管理员权限），
    会创建桌面和开始菜单快捷方式，装完可直接启动。
@@ -74,7 +74,7 @@
 npm ci
 npm run check      # JS 语法校验
 npm start          # 本地运行（开发）
-npm run dist:win   # 打 NSIS 安装包，产出 dist-installer/MuseDuo-Setup-1.0.0.exe
+npm run dist:win   # 打 NSIS 安装包，产出 dist-installer/MuseDuo-Setup-1.0.1.exe
 npm run pack:win   # 打便携版目录，产出 dist/MuseDuo-win32-x64/
 ```
 

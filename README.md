@@ -31,9 +31,9 @@ view two accounts side by side in split view.
 
 ### Option 1: Installer (recommended)
 
-1. Download `MuseDuo-Setup-1.0.0.exe` from this repo's **Releases** page and
+1. Download `MuseDuo-Setup-1.0.1.exe` from this repo's **Releases** page and
    verify it against `SHA256SUMS.txt` on the same page (in PowerShell:
-   `Get-FileHash .\MuseDuo-Setup-1.0.0.exe`).
+   `Get-FileHash .\MuseDuo-Setup-1.0.1.exe`).
 2. Double-click the installer and follow the wizard: you choose the install
    location (default `%LOCALAPPDATA%\Programs\MuseDuo`, no admin rights
    needed). It creates desktop and Start-menu shortcuts and can launch the
@@ -95,7 +95,7 @@ Requires Node.js ≥ 18.
 npm ci
 npm run check      # JS syntax check
 npm start          # run locally (development)
-npm run dist:win   # NSIS installer -> dist-installer/MuseDuo-Setup-1.0.0.exe
+npm run dist:win   # NSIS installer -> dist-installer/MuseDuo-Setup-1.0.1.exe
 npm run pack:win   # portable build -> dist/MuseDuo-win32-x64/
 ```
 
