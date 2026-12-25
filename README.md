@@ -30,6 +30,8 @@ view two accounts side by side in split view.
 - Ordinary external links open in your default browser; sign-in popups open
   inside the corresponding account's isolated space.
 
+> 📥 Install guide (one-line / manual / ask your AI agent): [INSTALL.md](INSTALL.md)
+
 ## One-line install (PowerShell)
 
 ```powershell
