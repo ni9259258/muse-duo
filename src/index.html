@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>MuseDuo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  html, body { height: 100%; overflow: hidden; }
+  body { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; background: #17181c; color: #e8e9ec; font-size: 13px; }
+  #app { display: flex; height: 100vh; }
+
+  /* 侧边栏（宽度与主进程 SIDEBAR_W=216 对齐） */
+  #sidebar { width: 216px; flex: 0 0 216px; background: #1e2026; border-right: 1px solid #2c2f38;
+             display: flex; flex-direction: column; padding: 12px 10px; }
+  #logo { font-size: 15px; font-weight: 700; letter-spacing: .4px; padding: 2px 6px 12px; }
+  #logo span { color: #8ab4ff; }
+  #accounts { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+  .acct { display: flex; align-items: center; gap: 9px; padding: 8px; border-radius: 9px; cursor: pointer;
+          border: 1px solid transparent; }
+  .acct:hover { background: #262933; }
+  .acct.active { background: #2b3247; border-color: #3d4a6b; }
+  .acct.right { border-color: #6b4a3d; }
+  .avatar { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 14px; font-weight: 700; color: #fff; }
+  .acct .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .acct .tag { font-size: 10px; color: #9aa3b5; }
+  .acct .del { display: none; background: none; border: none; color: #9aa3b5; cursor: pointer;
+               font-size: 14px; padding: 2px 4px; border-radius: 5px; }
+  .acct:hover .del { display: block; }
+  .acct .del:hover { color: #ff8a8a; background: #33363f; }
+  #addBtn { margin-top: 10px; padding: 9px; border-radius: 9px; border: 1px dashed #3d4152;
+            background: none; color: #c6cbda; cursor: pointer; font-size: 13px; }
+  #addBtn:hover { border-color: #8ab4ff; color: #fff; }
+  #sideFoot { padding-top: 10px; font-size: 11px; color: #6e7484; line-height: 1.5; }
+
+  /* 右侧：工具栏 + 视图区（视图由主进程 WebContentsView 覆盖） */
+  #main { flex: 1; display: flex; flex-direction: column; position: relative; }
+  #toolbar { height: 48px; flex: 0 0 48px; display: flex; align-items: center; gap: 6px;
+             padding: 0 12px; background: #1e2026; border-bottom: 1px solid #2c2f38; }
+  .tbtn { background: #262933; border: 1px solid #33363f; color: #e8e9ec; border-radius: 7px;
+          padding: 5px 10px; cursor: pointer; font-size: 13px; }
+  .tbtn:hover { background: #303442; }
+  .tbtn.on { background: #2b4a7f; border-color: #4a74b8; }
+  #toolbar .sep { width: 1px; height: 20px; background: #33363f; margin: 0 4px; }
+  #rightSelect { background: #262933; color: #e8e9ec; border: 1px solid #33363f; border-radius: 7px;
+                 padding: 5px; max-width: 170px; display: none; }
+  #focusLabel { margin-left: auto; color: #9aa3b5; font-size: 12px; overflow: hidden;
+                text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+
+  /* 双屏分隔条：位于两视图之间的 6px 空隙，由渲染层接收拖动 */
+  #divider { position: absolute; top: 48px; bottom: 0; width: 6px; cursor: col-resize;
+             background: #2c2f38; display: none; z-index: 5; }
+  #divider:hover, #divider.dragging { background: #4a74b8; }
+
+  /* 无账号引导页 */
+  #welcome { position: absolute; top: 48px; left: 0; right: 0; bottom: 0; display: none;
+             align-items: center; justify-content: center; background: #17181c; z-index: 4; }
+  #welcome .wbox { max-width: 420px; text-align: center; padding: 24px; }
+  #welcome .wlogo { font-size: 30px; font-weight: 700; letter-spacing: .4px; margin-bottom: 14px; }
+  #welcome .wlogo span { color: #8ab4ff; }
+  #welcome p { color: #c6cbda; line-height: 1.7; margin-bottom: 10px; }
+  #welcome .wsub { color: #8a90a0; font-size: 12px; }
+  #welcomeAdd { margin-top: 14px; padding: 12px 28px; font-size: 15px; border-radius: 10px;
+                border: 1px solid #4a74b8; background: #2b4a7f; color: #fff; cursor: pointer; }
+  #welcomeAdd:hover { background: #3560a3; }
+  #addError { display: none; color: #ff8a8a; font-size: 12px; margin-top: 8px; }
+
+  /* 新增账号弹层 */
+  #modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none;
+           align-items: center; justify-content: center; z-index: 20; }
+  #modal .box { background: #23252e; border: 1px solid #3d4152; border-radius: 12px; padding: 20px; width: 320px; }
+  #modal h3 { font-size: 15px; margin-bottom: 12px; }
+  #modal input { width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid #3d4152;
+                 background: #17181c; color: #fff; font-size: 14px; outline: none; }
+  #modal .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+  #modal button { padding: 7px 16px; border-radius: 8px; border: 1px solid #3d4152; cursor: pointer;
+                  background: #262933; color: #e8e9ec; }
+  #modal button.primary { background: #2b4a7f; border-color: #4a74b8; color: #fff; }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div id="logo">Muse<span>Duo</span></div>
+    <div id="accounts"></div>
+    <button id="addBtn">＋ 新增账号</button>
+    <div id="sideFoot">每账号独立登录、互不串号。<br>账号由你自己添加，登录在官方页面内完成。</div>
+  </aside>
+  <div id="main">
+    <div id="toolbar">
+      <button class="tbtn" data-nav="back" title="后退">←</button>
+      <button class="tbtn" data-nav="forward" title="前进">→</button>
+      <button class="tbtn" data-nav="reload" title="刷新">⟳</button>
+      <button class="tbtn" data-nav="home" title="回 Muse 首页">⌂</button>
+      <div class="sep"></div>
+      <button class="tbtn" id="splitBtn" title="单屏 / 双屏切换">双屏</button>
+      <select id="rightSelect" title="右侧账号"></select>
+      <div class="sep"></div>
+      <button class="tbtn" data-nav="zoom-out" title="缩小">－</button>
+      <button class="tbtn" data-nav="zoom-reset" title="缩放重置">100%</button>
+      <button class="tbtn" data-nav="zoom-in" title="放大">＋</button>
+      <button class="tbtn" data-nav="external" title="在系统浏览器打开当前页">↗ 浏览器打开</button>
+      <div id="focusLabel"></div>
+    </div>
+    <div id="divider"></div>
+    <div id="welcome">
+      <div class="wbox">
+        <div class="wlogo">Muse<span>Duo</span></div>
+        <p>多个 Muse 账号同时登录、互不串号，一键切换，还可左右双屏。</p>
+        <p class="wsub">先添加你的第一个账号，起个名字即可，随后会在官方页面里登录。本应用不接触、不存储你的密码。</p>
+        <button id="welcomeAdd">添加第一个账号</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal">
+  <div class="box">
+    <h3>新增账号</h3>
+    <input id="newName" placeholder="给这个账号起个名字，如：工作号" maxlength="30">
+    <div id="addError"></div>
+    <div class="row">
+      <button id="cancelAdd">取消</button>
+      <button id="confirmAdd" class="primary">添加并登录</button>
+    </div>
+  </div>
+</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "author": "MuseDuo contributors",
+  "description": "MuseDuo - multi-account Muse desktop workspace (unofficial). Multiple Muse accounts signed in at once, fully isolated, one-click switching and split view.",
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.1",
+    "electron-builder": "^26.18.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "main": "src/main.js",
+  "name": "museduo",
+  "productName": "MuseDuo",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "scripts": {
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/renderer.js",
+    "pack:win": "electron-packager . MuseDuo --platform=win32 --arch=x64 --out=dist --overwrite --prune=true --ignore=\"^/(\\.github|dist|node_modules)(/|$)\" --ignore=\"^/package-lock\\.json$\"",
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "version": "1.0.0",
+  "build": {
+    "appId": "app.museduo.desktop",
+    "productName": "MuseDuo",
+    "directories": {
+      "output": "dist-installer"
+    },
+    "files": [
+      "src/**",
+      "package.json",
+      "README.md",
+      "LICENSE",
+      "SECURITY.md"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false,
+      "artifactName": "MuseDuo-Setup-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MuseDuo",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    }
+  }
+}
