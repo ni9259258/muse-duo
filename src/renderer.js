@@ -105,6 +105,7 @@ $('#rightSelect').addEventListener('change', async (e) => {
 // 新增账号
 const modal = $('#modal');
 function openAddModal() {
+  window.museduo.setOverlay(true);
   modal.style.display = 'flex';
   $('#newName').value = '';
   $('#addError').style.display = 'none';
@@ -113,7 +114,7 @@ function openAddModal() {
 }
 $('#addBtn').addEventListener('click', openAddModal);
 $('#welcomeAdd').addEventListener('click', openAddModal);
-$('#cancelAdd').addEventListener('click', () => { modal.style.display = 'none'; });
+$('#cancelAdd').addEventListener('click', () => { modal.style.display = 'none'; window.museduo.setOverlay(false); });
 async function confirmAdd() {
   const name = $('#newName').value.trim();
   const err = $('#addError');
@@ -125,6 +126,7 @@ async function confirmAdd() {
   const res = await window.museduo.addAccount(name);
   if (res && res.ok) {
     modal.style.display = 'none';
+    window.museduo.setOverlay(false);
     render(res.state);
   } else {
     err.textContent = (res && res.error) || '添加失败，请重试';

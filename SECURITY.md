@@ -51,7 +51,7 @@ MuseDuo 是一个本地桌面外壳：它把 muse.ai 网页装进互相隔离的
   `webSecurity` 开、禁止不安全内容混载。
 - 本地 UI 带严格 CSP（`default-src 'none'`，仅允许自身脚本与内联样式，
   禁止任何网络连接）。
-- preload 只暴露 8 个最小 IPC（状态、切换/新增/删除账号、分屏、导航）；
+- preload 只暴露 9 个最小 IPC（状态、切换/新增/删除账号、分屏、导航）；
   主进程逐个校验 IPC 发送者必须是本应用主窗口的本地 UI 页面，
   账号网页没有 preload，无法触达这些通道。
 - 账号名称做校验：非空、≤30 字、无控制字符、不可重名；
@@ -143,7 +143,7 @@ is denied. The local UI's default session denies all permissions too.
   on, `webSecurity` on, insecure mixed content blocked.
 - The local UI ships a strict CSP (`default-src 'none'`, own scripts and
   inline styles only, no network connections).
-- The preload exposes only 8 minimal IPC channels (state, switch/add/delete
+- The preload exposes only 9 minimal IPC channels (state, switch/add/delete
   account, split view, navigation). The main process verifies every IPC
   sender is this app's main-window local UI; account web pages have no
   preload and cannot reach these channels.

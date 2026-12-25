@@ -39,7 +39,8 @@ let activeId = null;      // 左侧/单屏当前账号
 let splitOn = false;
 let rightId = null;       // 双屏右侧账号
 let splitRatio = 0.5;
-let focusedId = null;     // 工具栏操作作用的账号（最后点击的视图）
+let focusedId = null;
+let overlayOpen = false; // 新增账号弹层打开时隐藏账号视图，否则原生视图盖住弹层     // 工具栏操作作用的账号（最后点击的视图）
 
 // 异常兜底：不向普通用户弹含本地路径/堆栈的错误框，也不写日志文件。
 let errorShown = false;
@@ -271,7 +272,7 @@ function layout() {
   const areaH = Math.max(0, h - TOOLBAR_H);
 
   const visible = new Set();
-  if (activeId && accounts.some(a => a.id === activeId)) {
+  if (!overlayOpen && activeId && accounts.some(a => a.id === activeId)) {
     if (splitOn && rightId && rightId !== activeId && accounts.some(a => a.id === rightId)) {
       const leftW = Math.round((areaW - DIVIDER_W) * splitRatio);
       place(activeId, { x: areaX, y: areaY, width: leftW, height: areaH });
@@ -357,6 +358,8 @@ function handle(channel, fn) {
 }
 
 handle('get-state', () => state());
+
+handle('set-overlay', (open) => { overlayOpen = !!open; layout(); return state(); });
 
 handle('switch-account', (id) => {
   if (!accounts.some(a => a.id === id)) return state();

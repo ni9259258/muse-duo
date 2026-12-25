@@ -9,5 +9,6 @@ contextBridge.exposeInMainWorld('museduo', {
   setSplit: (on, right) => ipcRenderer.invoke('set-split', { on, right }),
   setSplitRatio: (ratio) => ipcRenderer.invoke('set-split-ratio', ratio),
   nav: (action) => ipcRenderer.invoke('nav', action),
+  setOverlay: (open) => ipcRenderer.invoke('set-overlay', open),
   onState: (cb) => ipcRenderer.on('state', (_e, s) => cb(s)),
 });
