@@ -30,6 +30,16 @@ view two accounts side by side in split view.
 - Ordinary external links open in your default browser; sign-in popups open
   inside the corresponding account's isolated space.
 
+## One-line install (PowerShell)
+
+```powershell
+powershell -c "irm https://raw.githubusercontent.com/ni9259258/muse-duo/main/install.ps1 | iex"
+```
+
+Downloads the latest installer from Releases, verifies its SHA256 against
+`SHA256SUMS.txt`, then opens the install wizard. Prefer manual download if
+you do not run scripts from the internet — read `install.ps1` first either way.
+
 ## Download & install
 
 ### Option 1: Installer (recommended)

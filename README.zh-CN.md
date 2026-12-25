@@ -21,6 +21,15 @@
 - 工具栏：后退 / 前进 / 刷新 / 回首页 / 缩放 / 在系统浏览器打开当前页。
 - 普通外链在系统默认浏览器打开；登录弹窗在对应账号的隔离空间内打开。
 
+## 一键安装（PowerShell）
+
+```powershell
+powershell -c "irm https://raw.githubusercontent.com/ni9259258/muse-duo/main/install.ps1 | iex"
+```
+
+自动下载 Releases 最新安装包、核对 SHA256 校验值、打开安装向导。
+不习惯跑网络脚本的请手动下载；跑之前建议先看一眼 `install.ps1` 内容。
+
 ## 下载安装
 
 ### 方式一：安装版（推荐）
